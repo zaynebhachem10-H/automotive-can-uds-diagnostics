@@ -1,0 +1,19 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: Engine_ECU Instrument_Cluster Diagnostic_Tester
+
+BO_ 256 EngineStatus: 8 Engine_ECU
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|16383.75] "rpm" Instrument_Cluster,Diagnostic_Tester
+ SG_ CoolantTemp : 16|8@1+ (1,-40) [-40|215] "degC" Instrument_Cluster,Diagnostic_Tester
+ SG_ BatteryVoltage : 24|8@1+ (0.1,0) [0|25.5] "V" Instrument_Cluster,Diagnostic_Tester
+ SG_ OverheatFault : 32|1@1+ (1,0) [0|1] "" Instrument_Cluster,Diagnostic_Tester
+ SG_ CheckEngineLamp : 33|1@1+ (1,0) [0|1] "" Instrument_Cluster,Diagnostic_Tester
+
+CM_ BO_ 256 "Periodic Engine Telemetry Frame (ID 0x100)";
+CM_ SG_ 256 EngineSpeed "Engine crankshaft rotational speed";
+CM_ SG_ 256 CoolantTemp "Engine coolant temperature with -40C offset";
+CM_ SG_ 256 CheckEngineLamp "Malfunction Indicator Lamp (MIL) status";
